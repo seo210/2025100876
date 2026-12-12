@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="auth-box">
+        <h1>회원가입</h1>
+        <form name="reg" action="/users/reg" method="post">
+            <div class="form-row">
+                <label for="userid">아이디</label>
+                <input id="userid" type="text" name="userid" placeholder="사용할 아이디 입력" required>
+            </div>
+            <div class="form-row">
+                <label for="passwd">비밀번호</label>
+                <input id="passwd" type="password" name="passwd" placeholder="사용할 비밀번호 입력" required>
+            </div>
+            <div class="form-row">
+                <label for="name">이름</label>
+                <input id="name" type="text" name="name" placeholder="이름 입력" required>
+            </div>
+            <div class="form-row">
+                <label for="email">이메일</label>
+                <input id="email" type="text" name="email" placeholder="이메일 주소 입력" required>
+            </div>
+            <div class="actions">
+                <a href="/users/login" class="btn btn-secondary">로그인으로</a>
+                <button type="submit" class="btn">가입</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
