@@ -3,25 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= post.title %></title>
-    <link rel="stylesheet" href="/css/style.css">
+    <title>글보기</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <div class="container">
         <h1><%= post.title %></h1>
-        <div class="post-meta">
-            작성자: <strong><%= post.userid %></strong> |
-            조회수: <strong><%= post.views %></strong> |
-            작성일: <%= new Date(post.created_at).toLocaleString('ko-KR') %>
+        <div class="meta">
+            <span>작성자: <strong><%= post.userid %></strong></span>
+            <span>조회수: <%= post.hit %></span>
+            <span>작성일: <%= new Date(post.created_at).toLocaleString('ko-KR') %></span>
         </div>
-        <div class="post-body"><%= post.content %></div>
+        <div class="post-content"><%= post.content %></div>
 
-        <div class="actions">
-            <a href="/board/list?page=<%= page %>" class="btn btn-secondary">글목록</a>
-            <% if (userid === post.userid) { %>
-                <a href="/board/edit/<%= post.id %>?page=<%= page %>" class="btn">글수정</a>
-                <form action="/board/delete/<%= post.id %>" method="post" onsubmit="return confirm('삭제하시겠습니까?');">
-                    <button type="submit" class="btn btn-danger">글삭제</button>
+        <div class="btn-row">
+            <a href="/board/list?page=<%= page %>&keyword=<%= encodeURIComponent(keyword) %>" class="btn btn-secondary">
+                목록으로
+            </a>
+            <% if (isAuthor) { %>
+                <a href="/board/edit/<%= post.id %>?page=<%= page %>" class="btn btn-primary">수정</a>
+                <form action="/board/delete/<%= post.id %>" method="post" class="inline-form"
+                      onsubmit="return confirm('정말 삭제하시겠습니까?');">
+                    <button type="submit" class="btn btn-danger">삭제</button>
                 </form>
             <% } %>
         </div>

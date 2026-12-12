@@ -4,28 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <div class="container">
         <h1>글쓰기</h1>
-        <form name="write" action="/board/write" method="post">
-            <div class="form-row">
+        <form action="/board/write" method="post">
+            <div class="form-group">
                 <label>작성자</label>
-                <input type="text" value="<%= userid %>" readonly>
+                <input type="text" value="<%= userid %>" disabled>
             </div>
-            <div class="form-row">
-                <label for="title">제목</label>
-                <input id="title" type="text" name="title" placeholder="제목 입력" required>
+            <div class="form-group">
+                <label>제목</label>
+                <input type="text" name="title" placeholder="제목 입력" required>
             </div>
-            <div class="form-row">
-                <label for="content">내용</label>
-                <textarea id="content" name="content" placeholder="내용 입력" required></textarea>
+            <div class="form-group">
+                <label>내용</label>
+                <textarea name="content" rows="10" placeholder="내용 입력" required></textarea>
             </div>
-            <div class="actions">
+            <div class="btn-row">
                 <a href="/board/list" class="btn btn-secondary">목록으로</a>
-                <button type="reset" class="btn btn-secondary">초기화</button>
-                <button type="submit" class="btn">글등록</button>
+                <button type="submit" class="btn btn-primary">글등록</button>
             </div>
         </form>
     </div>

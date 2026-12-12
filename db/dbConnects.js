@@ -1,6 +1,4 @@
-
 require('dotenv').config();
-
 const mysql = require('mysql2/promise');
 
 const dbConfig = {
@@ -12,5 +10,4 @@ const dbConfig = {
 };
 
 const connPool = mysql.createPool(dbConfig);
-
 module.exports = connPool;

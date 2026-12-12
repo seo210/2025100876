@@ -4,48 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판 목록</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <div class="container">
+    <div class="container wide">
         <div class="top-bar">
             <h1>게시판 목록</h1>
             <div class="user-info">
-                <strong><%= name %></strong>(<%= userid %>)님 |
-                <a href="/board/write" class="btn">글쓰기</a>
-                <a href="/users/logout" class="btn btn-secondary">로그아웃</a>
+                <span><strong><%= name %></strong> (<%= userid %>)님</span>
+                <a href="/users/logout" class="btn btn-secondary btn-sm">로그아웃</a>
+                <a href="/board/write" class="btn btn-primary btn-sm">글쓰기</a>
             </div>
         </div>
 
-        <form class="search-form" action="/board/list" method="get">
-            <input type="text" name="search" value="<%= search %>" placeholder="제목 또는 내용 검색">
-            <button type="submit" class="btn">검색</button>
+        <form action="/board/list" method="get" class="search-form">
+            <input type="text" name="keyword" value="<%= keyword %>" placeholder="제목 또는 작성자 검색">
+            <button type="submit" class="btn btn-secondary btn-sm">검색</button>
+            <% if (keyword) { %>
+                <a href="/board/list" class="btn btn-secondary btn-sm">초기화</a>
+            <% } %>
         </form>
 
-        <table>
+        <table class="board-table">
             <thead>
                 <tr>
-                    <th style="width: 10%;">번호</th>
-                    <th style="width: 48%;">제목</th>
-                    <th style="width: 16%;">작성자</th>
-                    <th style="width: 10%;">조회수</th>
-                    <th style="width: 16%;">작성일</th>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>작성자</th>
+                    <th>조회수</th>
+                    <th>작성일</th>
                 </tr>
             </thead>
             <tbody>
                 <% if (posts.length === 0) { %>
                     <tr>
-                        <td colspan="5" style="text-align: center;">등록된 게시글이 없습니다.</td>
+                        <td colspan="5" class="empty">등록된 게시글이 없습니다.</td>
                     </tr>
                 <% } else { %>
                     <% posts.forEach(post => { %>
                         <tr>
                             <td><%= post.id %></td>
-                            <td>
-                                <a href="/board/view/<%= post.id %>?page=<%= currentPage %>"><%= post.title %></a>
+                            <td class="title-cell">
+                                <a href="/board/view/<%= post.id %>?page=<%= currentPage %>&keyword=<%= encodeURIComponent(keyword) %>">
+                                    <%= post.title %>
+                                </a>
                             </td>
                             <td><%= post.userid %></td>
-                            <td><%= post.views %></td>
+                            <td><%= post.hit %></td>
                             <td><%= new Date(post.created_at).toLocaleDateString('ko-KR') %></td>
                         </tr>
                     <% }) %>
@@ -55,9 +60,11 @@
 
         <div class="pagination">
             <% for (let p = 1; p <= totalPages; p++) { %>
-                <a href="/board/list?page=<%= p %>&search=<%= encodeURIComponent(search) %>" class="<%= p === currentPage ? 'active' : '' %>"><%= p %></a>
+                <a href="/board/list?page=<%= p %>&keyword=<%= encodeURIComponent(keyword) %>"
+                   class="page-link <%= p === currentPage ? 'active' : '' %>"><%= p %></a>
             <% } %>
         </div>
     </div>
 </body>
 </html>
+          
