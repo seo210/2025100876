@@ -51,7 +51,7 @@ router.route('/login')
             const sql = 'SELECT * FROM user WHERE userid = ? AND passwd = PASSWORD(?)';
             const [rows] = await dbConn.query(sql, [userid, passwd]);
             if (rows.length === 0) {
-                return res.render('login_res', { error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.' });
+                return res.render('login.ejs', { error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.' });
             }
 
             req.session.userid = rows[0].userid;
